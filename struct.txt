@@ -1,0 +1,100 @@
+ride_rental/
+├─ app.py               # Flask app + SocketIO init
+├─ config.py            # Config (DB, JWT secret)
+├─ requirements.txt
+├─ modules/
+│   ├─ models.py        # MongoEngine models
+│   ├─ auth/routes.py   # Register/Login
+│   ├─ passenger/routes.py
+│   ├─ driver/routes.py
+│   ├─ rental/routes.py
+│   ├─ admin/routes.py
+│   ├─ website/routes.py
+├─ templates/
+│   ├─ website/
+│   │   ├─ index.html
+│   │   ├─ about.html
+│   │   ├─ contact.html
+│   │   ├─ careers.html
+│   │   ├─ terms.html
+│   │   └─ privacy.html
+│   └─ admin/
+│       └─ dashboard.html
+├─ static/
+│   ├─ css/style.css
+│   └─ images/
+└─ .env
+
+
+1. Core Informational Website (Index/Home)
+
+A marketing site built with Flask templates (Jinja2 + Bootstrap).
+
+Pages:
+
+Home (index.html) → service highlights + app download buttons
+
+About Us → mission, team, company info
+
+Contact Us → email, phone, contact form
+
+Careers → fetch jobs from DB, admin can manage jobs
+
+Terms & Privacy → static pages
+
+👉 This runs at / and is independent of booking system.
+
+Example Index page already given in previous answer
+.
+
+🔹 2. Passenger App
+
+Runs on mobile app / web client consuming REST APIs.
+
+Features:
+
+Register/Login (/auth/register, /auth/login)
+
+Request Ride (/passenger/request_ride)
+
+View ride status & driver info (/passenger/rides/<id>)
+
+Flow:
+
+Passenger requests → server assigns available driver → passenger gets ride ID → can track status (driver location via SocketIO).
+
+🔹 3. Driver App
+
+Mobile/web client for drivers.
+
+Features:
+
+Login (/auth/login)
+
+Set online/offline (/driver/set_status)
+
+Accept Ride (/driver/accept_ride)
+
+Update location (/driver/location)
+
+Complete trip (/driver/complete_ride)
+
+👉 Driver periodically updates location → passenger sees updates in real time.
+
+🔹 4. Admin Management
+
+Admin panel (Flask templates under /admin) allows:
+
+Users/Drivers Management (CRUD)
+
+Vehicle Management (CRUD)
+
+Rides Monitoring (view ongoing rides, reassign drivers)
+
+Rentals Management (approve/deny, mark complete)
+
+Job Postings Management (for Careers page)
+
+Analytics Dashboard (daily rides, revenue, active users)
+
+Example Admin Dashboard (templates/admin/dashboard.html):
