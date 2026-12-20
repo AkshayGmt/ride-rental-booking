@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Track Driver</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>#map { height: 500px; width: 100%; }</style>
+</head>
+<body>
+<h2>Track Your Ride</h2>
+<div id="map"></div>
+<p id="status">Waiting for driver assignment...</p>
+<script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+<script>
+var ride_id = "{{ ride.id }}";  // Ride passed from backend
+var socket = io();
+
+socket.emit('join_ride_room', {'ride_id': ride_id});
+
+// Receive notifications
+socket.on('ride_update', function(data){
+    var statusEl = document.getElementById("status");
+    statusEl.innerText = data.message;
+    alert(data.message);  // Optional popup
+});
+</script>
+</body>
+</html>
+

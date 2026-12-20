@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Confirm Ride</title>
+</head>
+<body>
+<h1>Confirm Your Ride</h1>
+
+<p><b>Pickup:</b> {{ ride.pickup }}</p>
+<p><b>Drop:</b> {{ ride.drop }}</p>
+<p><b>Ride Type:</b> {{ ride.ride_type }}</p>
+<p><b>Ride Option:</b> {{ ride.ride_option }}</p>
+<p><b>Vehicle:</b> {{ ride.vehicle_type }}</p>
+<p><b>Preferences:</b>
+    {% if ride.ac %} AC {% endif %}
+    {% if ride.female_driver %} Female Driver {% endif %}
+    {% if ride.extra_luggage %} Extra Luggage {% endif %}
+</p>
+<p><b>Scheduled Time:</b> {{ ride.schedule_time if ride.schedule_time else "Immediate" }}</p>
+<p><b>Estimated Fare:</b> ₹{{ ride.fare }}</p>
+
+<form method="POST">
+    <label>Payment Method:</label><br>
+    <select name="payment_method" required>
+        <option value="COD">Cash on Delivery</option>
+        <option value="Razorpay">Razorpay</option>
+    </select><br><br>
+    <button type="submit">Confirm Booking</button>
+</form>
+
+<br><a href="/passenger/ride-booking">⬅ Back</a>
+</body>
+</html>

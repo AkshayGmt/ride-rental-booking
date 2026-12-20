@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ride Booking</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+        #map { height: 400px; width: 100%; margin-bottom: 20px; }
+        input, select { width: 300px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+<h1>Ride Booking</h1>
+<form method="POST" onsubmit="return validateForm()">
+
+    <!-- Pickup & Drop -->
+    <label>Pickup Location:</label><br>
+    <input type="text" id="pickup" name="pickup" placeholder="Pickup location" required><br>
+
+    <label>Drop Location:</label><br>
+    <input type="text" id="drop" name="drop" placeholder="Drop location" required><br>
+
+    <div id="map"></div>
+
+    <!-- Ride Type -->
+    <label>Ride Type:</label><br>
+    <select name="ride_type" id="ride_type" onchange="toggleSchedule()">
+        <option value="on_demand">On-Demand</option>
+        <option value="scheduled">Scheduled</option>
+    </select><br>
+
+    <div id="schedule_div" style="display:none;">
+        <label>Pickup Date & Time:</label><br>
+        <input type="datetime-local" name="schedule_time" id="schedule_time"><br>
+    </div>
+
+    <!-- Ride Option -->
+    <label>Ride Option:</label><br>
+    <select name="ride_option" id="ride_option">
+        <option value="private">Private Ride</option>
+        <option value="shared">Shared Ride</option>
+    </select><br>
+
+    <!-- Vehicle Selection -->
+    <label>Vehicle Type:</label><br>
+    <select name="vehicle_type" id="vehicle_type">
+        <option value="car">Car</option>
+        <option value="van">Van</option>
+        <option value="bike">Bike</option>
+        <option value="auto">Auto</option>
+    </select><br>
+
+    <!-- Ride Preferences -->
+    <label>Preferences (Optional):</label><br>
+    <input type="checkbox" name="ac" value="yes"> AC<br>
+    <input type="checkbox" name="female_driver" value="yes"> Female Driver Preferred<br>
+    <input type="checkbox" name="extra_luggage" value="yes"> Extra Luggage Space<br>
+
+    <button type="submit">Book Ride</button>
+</form>
+<br><a href="/passenger/dashboard">⬅ Back to Dashboard</a>
+
+<!-- Leaflet Map -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+    function toggleSchedule() {
+        var rideType = document.getElementById("ride_type").value;
+        document.getElementById("schedule_div").style.display = rideType === "scheduled" ? "block" : "none";
+    }
+
+    // Initialize Map
+    var map = L.map('map').setView([20.5937, 78.9629], 5);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    var pickupMarker, dropMarker;
+
+    map.on('click', function(e) {
+        if (!pickupMarker) {
+            pickupMarker = L.marker(e.latlng, {draggable:true}).addTo(map).bindPopup('Pickup').openPopup();
+            document.getElementById('pickup').value = e.latlng.lat + ', ' + e.latlng.lng;
+            pickupMarker.on('dragend', function(evt) {
+                var pos = evt.target.getLatLng();
+                document.getElementById('pickup').value = pos.lat + ', ' + pos.lng;
+            });
+        } else if (!dropMarker) {
+            dropMarker = L.marker(e.latlng, {draggable:true, icon: L.icon({iconUrl:'https://maps.google.com/mapfiles/ms/icons/blue-dot.png', iconSize:[32,32]})}).addTo(map).bindPopup('Drop').openPopup();
+            document.getElementById('drop').value = e.latlng.lat + ', ' + e.latlng.lng;
+            dropMarker.on('dragend', function(evt) {
+                var pos = evt.target.getLatLng();
+                document.getElementById('drop').value = pos.lat + ', ' + pos.lng;
+            });
+        }
+    });
+
+    // Auto-detect location
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+            var lat = position.coords.latitude;
+            var lng = position.coords.longitude;
+            map.setView([lat, lng], 13);
+            pickupMarker = L.marker([lat, lng], {draggable:true}).addTo(map).bindPopup('Pickup').openPopup();
+            document.getElementById('pickup').value = lat + ', ' + lng;
+            pickupMarker.on('dragend', function(evt) {
+                var pos = evt.target.getLatLng();
+                document.getElementById('pickup').value = pos.lat + ', ' + pos.lng;
+            });
+        });
+    }
+
+    // Validate Form
+    function validateForm() {
+        var pickup = document.getElementById('pickup').value;
+        var drop = document.getElementById('drop').value;
+        var rideType = document.getElementById('ride_type').value;
+        var scheduleTime = document.getElementById("schedule_time").value;
+
+        if (!pickup || !drop) {
+            alert("Pickup and drop locations cannot be empty!");
+            return false;
+        }
+
+        if (rideType === "scheduled") {
+            if (!scheduleTime) {
+                alert("Please select a pickup date and time.");
+                return false;
+            }
+
+            var selected = new Date(scheduleTime);
+            var now = new Date();
+            var minTime = new Date(now.getTime() + 15*60000);
+            var maxTime = new Date(now.getTime() + 7*24*60*60000);
+
+            if (selected < minTime || selected > maxTime) {
+                alert("Scheduled ride must be at least 15 minutes from now and at most 7 days in advance.");
+                return false;
+            }
+        }
+
+        return true;
+    }
+</script>
+</body>
+</html>
