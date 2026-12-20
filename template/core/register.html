@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Ride & Rental</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to right, #007bff, #00c6ff);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .card {
+            border-radius: 20px;
+            box-shadow: 0px 8px 25px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: scale(1.05);
+        }
+        .btn-custom {
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-size: 18px;
+        }
+        .choice-icon {
+            font-size: 60px;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container vh-100 d-flex align-items-center justify-content-center">
+        <div class="row w-100">
+            <div class="col-md-6 mb-4">
+                <div class="card p-5 text-center">
+                    <div class="choice-icon mb-3">🚕</div>
+                    <h3>Register as Passenger</h3>
+                    <p>Book rides instantly and travel with ease.</p>
+<a href="{{ url_for('passenger.register_passenger') }}">Passenger</a>
+                      
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card p-5 text-center">
+                    <div class="choice-icon mb-3">🚙</div>
+                    <h3>Register as Driver</h3>
+                    <p>Earn money by driving and connecting with passengers.</p>
+                    <a href="{{ url_for('driver.register_driver') }}" class="btn btn-success btn-custom">
+                        Driver Register
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

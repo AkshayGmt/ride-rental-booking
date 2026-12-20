@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center">
+  <h1>Welcome to Ride & Rental</h1>
+  <p class="lead">Smart ride-sharing & rental services for passengers and drivers.</p>
+  <a href="/register" class="btn btn-primary btn-lg">Register Now</a>
+  <div class="mt-4">
+    <a href="#"><img src="{{ url_for('static', filename='images/appstore.png') }}" width="150"></a>
+    <a href="#"><img src="{{ url_for('static', filename='images/googleplay.png') }}" width="150"></a>
+  </div>
+</div>
+{% endblock %}

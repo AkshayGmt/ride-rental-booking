@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Careers - Ride & Rental</title>
+</head>
+<body>
+  <h1>Careers</h1>
+  {% if jobs %}
+    <ul>
+      {% for job in jobs %}
+        <li><strong>{{ job.title }}</strong> - {{ job.location }} <br>
+        {{ job.description }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No open positions right now. Please check back later.</p>
+  {% endif %}
+  <a href="/">⬅ Back to Home</a>
+</body>
+</html>
